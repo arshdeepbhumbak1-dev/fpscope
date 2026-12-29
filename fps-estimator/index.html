@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FPScope estimates the FPS a PC will get in popular games from its CPU, GPU, RAM, resolution and graphics settings. Built with an editable placeholder dataset.">
+  <meta name="theme-color" content="#07090d">
+  <title>FPScope — PC Game FPS Estimator</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/calculator.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#estimator">Skip to the estimator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FPScope home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="6.5" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="1.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FPS<span>scope</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#estimator">Estimator</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#data">Data &amp; verification</a>
+      </nav>
+
+      <span class="badge badge-warning header-badge" title="All performance values are editable placeholders, not measured benchmarks.">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Placeholder data
+      </span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>PC performance estimator</p>
+        <h1 id="hero-title">Will it run?<br><span class="text-accent">And how fast?</span></h1>
+        <p class="hero-lede">Pick a game and your parts to get an estimated FPS range, the part holding you back, and the upgrade that makes the most sense.</p>
+      </div>
+
+      <aside class="hero-card" aria-label="Dataset summary">
+        <div class="hero-card-top">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="hero-card-path">dataset / <span id="hero-version">v1.0.0</span></span>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-metrics">
+            <div class="metric-row"><span>Games</span><strong id="hero-games">10</strong></div>
+            <div class="metric-row"><span>CPUs</span><strong id="hero-cpus">20</strong></div>
+            <div class="metric-row"><span>GPUs</span><strong id="hero-gpus">20</strong></div>
+            <div class="metric-row"><span>Reference score</span><strong>100</strong></div>
+          </div>
+          <div class="hero-card-callout">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <p><strong>Placeholder dataset.</strong> Every score, limit and FPS result is an editable stand-in — not a measured benchmark.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============================ ESTIMATOR =========================== -->
+    <section id="estimator" class="container estimator-section" aria-label="FPS estimator">
+      <div class="estimator-grid">
+        <!-- Inputs -->
+        <form class="panel input-panel" id="estimator-form" novalidate autocomplete="off">
+          <div class="panel-head">
+            <div>
+              <p class="step-label">Step 01 · Your setup</p>
+              <h2>Build your PC</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="reset-button" disabled>Reset</button>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <div class="field-label">
+                <label for="game-input">Game</label>
+                <span class="field-hint" id="game-hint">Search titles</span>
+              </div>
+              <div class="combobox" data-combobox="game">
+                <div class="combobox-control">
+                  <svg class="combobox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                  <input class="combobox-input" id="game-input" type="text" role="combobox" aria-expanded="false" aria-controls="game-listbox" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Loading games…" disabled>
+                  <button type="button" class="combobox-toggle" data-role="toggle" aria-label="Show game options" tabindex="-1" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <ul class="combobox-list" id="game-listbox" role="listbox" aria-label="Games" hidden></ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="cpu-input">CPU</label>
+                <span class="field-hint" id="cpu-hint">Search processors</span>
+              </div>
+              <div class="combobox" data-combobox="cpu">
+                <div class="combobox-control">
+                  <svg class="combobox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                  <input class="combobox-input" id="cpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu-listbox" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Loading CPUs…" disabled>
+                  <button type="button" class="combobox-toggle" data-role="toggle" aria-label="Show CPU options" tabindex="-1" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <ul class="combobox-list" id="cpu-listbox" role="listbox" aria-label="CPUs" hidden></ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="gpu-input">GPU</label>
+                <span class="field-hint" id="gpu-hint">Search graphics cards</span>
+              </div>
+              <div class="combobox" data-combobox="gpu">
+                <div class="combobox-control">
+                  <svg class="combobox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                  <input class="combobox-input" id="gpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu-listbox" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Loading GPUs…" disabled>
+                  <button type="button" class="combobox-toggle" data-role="toggle" aria-label="Show GPU options" tabindex="-1" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <ul class="combobox-list" id="gpu-listbox" role="listbox" aria-label="GPUs" hidden></ul>
+              </div>
+            </div>
+
+            <div class="segmented-fields">
+              <fieldset class="segmented-fieldset">
+                <legend>RAM</legend>
+                <div class="segmented">
+                  <label class="segment"><input type="radio" name="ram" value="8"><span>8 GB</span></label>
+                  <label class="segment"><input type="radio" name="ram" value="16" checked><span>16 GB</span></label>
+                  <label class="segment"><input type="radio" name="ram" value="32"><span>32 GB</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="segmented-fieldset">
+                <legend>Resolution</legend>
+                <div class="segmented">
+                  <label class="segment"><input type="radio" name="resolution" value="1080p" checked><span>1080p</span></label>
+                  <label class="segment"><input type="radio" name="resolution" value="1440p"><span>1440p</span></label>
+                  <label class="segment"><input type="radio" name="resolution" value="4K"><span>4K</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="segmented-fieldset">
+                <legend>Graphics</legend>
+                <div class="segmented">
+                  <label class="segment"><input type="radio" name="settings" value="Low"><span>Low</span></label>
+                  <label class="segment"><input type="radio" name="settings" value="Medium"><span>Medium</span></label>
+                  <label class="segment"><input type="radio" name="settings" value="High" checked><span>High</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="input-foot">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live preview</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span id="data-meta-line">Loading dataset…</span>
+          </div>
+        </form>
+
+        <!-- Result -->
+        <section class="panel result-panel" id="result-panel" data-rating="smooth" aria-label="Estimate result">
+          <!-- Loading skeleton -->
+          <div class="result-skeleton" id="result-skeleton" aria-hidden="true">
+            <div class="skeleton-line w-30"></div>
+            <div class="skeleton-line w-55 tall"></div>
+            <div class="skeleton-line w-45"></div>
+            <div class="skeleton-line w-85 huge"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-row">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+            <div class="skeleton-line w-100"></div>
+            <p class="skeleton-caption">Loading the placeholder dataset…</p>
+          </div>
+
+          <!-- Result content -->
+          <div class="result-content" id="result-content" hidden>
+            <div class="panel-head result-head">
+              <div>
+                <p class="step-label">Step 02 · Estimate</p>
+                <h2>Your result</h2>
+              </div>
+              <span class="badge badge-placeholder" id="result-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span id="result-badge-text">Placeholder estimate</span>
+              </span>
+            </div>
+
+            <div class="result-context">
+              <strong id="result-game-name">—</strong>
+              <span class="context-sep" aria-hidden="true">/</span>
+              <span id="result-config">—</span>
+            </div>
+
+            <div class="fps-block">
+              <p class="fps-caption">Estimated FPS range</p>
+              <div class="fps-range" id="fps-range">
+                <span class="fps-approx" aria-hidden="true">≈</span>
+                <span id="fps-low">0</span><span class="fps-dash" aria-hidden="true">–</span><span id="fps-high">0</span>
+                <span class="fps-unit">FPS</span>
+              </div>
+              <div class="rating-row">
+                <span class="rating-pill" id="rating-pill">
+                  <span class="rating-dot" aria-hidden="true"></span>
+                  <span id="rating-label">—</span>
+                </span>
+                <span class="rating-desc" id="rating-desc">—</span>
+              </div>
+            </div>
+
+            <div class="scale" aria-hidden="true">
+              <div class="scale-track">
+                <div class="scale-zones">
+                  <span class="zone zone-unplayable"></span>
+                  <span class="zone zone-playable"></span>
+                  <span class="zone zone-smooth"></span>
+                  <span class="zone zone-very-smooth"></span>
+                </div>
+                <span class="scale-range" id="scale-range"></span>
+                <span class="scale-marker" id="scale-marker"></span>
+              </div>
+              <div class="scale-labels">
+                <span>0</span><span>30</span><span>60</span><span>120</span><span>200+</span>
+              </div>
+            </div>
+
+            <div class="insight-grid">
+              <article class="insight-card" aria-labelledby="bottleneck-heading">
+                <div class="insight-head">
+                  <span class="insight-badge" id="bottleneck-badge" aria-hidden="true">GPU</span>
+                  <div>
+                    <p class="mini-label">Bottleneck</p>
+                    <h3 id="bottleneck-heading">—</h3>
+                  </div>
+                </div>
+                <p class="insight-text" id="bottleneck-summary">—</p>
+                <div class="limit-bars" aria-hidden="true">
+                  <div class="limit-row" id="cpu-limit-row">
+                    <span>CPU</span>
+                    <div class="limit-bar"><span id="cpu-limit-bar"></span></div>
+                    <strong id="cpu-limit-value">≈ 0</strong>
+                  </div>
+                  <div class="limit-row" id="gpu-limit-row">
+                    <span>GPU</span>
+                    <div class="limit-bar"><span id="gpu-limit-bar"></span></div>
+                    <strong id="gpu-limit-value">≈ 0</strong>
+                  </div>
+                </div>
+                <p class="bar-caption">Placeholder limits before the RAM factor. The lower bar is the bottleneck.</p>
+              </article>
+
+              <article class="insight-card" aria-labelledby="upgrade-heading">
+                <div class="insight-head">
+                  <span class="insight-badge badge-upgrade" id="upgrade-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                  <div>
+                    <p class="mini-label">Upgrade suggestion</p>
+                    <h3 id="upgrade-heading">—</h3>
+                  </div>
+                </div>
+                <p class="insight-text" id="upgrade-summary">—</p>
+                <p class="insight-text ram-note" id="ram-note" hidden></p>
+              </article>
+            </div>
+
+            <details class="math-details" id="math-details">
+              <summary>
+                <span class="summary-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2M12 12h.01M16 12h.01M8 16h2M12 16h.01M16 16h.01"/></svg>
+                  See the math
+                </span>
+                <span class="summary-right">
+                  <span class="summary-hint">≈ placeholder numbers</span>
+                  <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </summary>
+              <div class="math-body">
+                <ol class="math-steps" id="math-steps"></ol>
+                <p class="math-result" id="math-result"></p>
+              </div>
+            </details>
+
+            <p class="result-footnote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <span><strong>Estimate, not a guarantee.</strong> Every number here comes from an editable placeholder model, not a measured benchmark. Real FPS varies with drivers, upscaling, ray tracing, VRAM, scenes and background apps.</span>
+            </p>
+          </div>
+
+          <!-- Error state -->
+          <div class="result-error" id="result-error" role="alert" hidden>
+            <div class="error-icon" aria-hidden="true">!</div>
+            <p class="step-label">Result unavailable</p>
+            <h2 id="error-title">Couldn’t load the data</h2>
+            <p class="error-summary" id="error-summary"></p>
+            <ul class="error-list" id="error-list" hidden></ul>
+            <div class="error-hint" id="error-hint" hidden>
+              <p class="error-hint-title">Run the site through a tiny local server</p>
+              <ol>
+                <li><strong>VS Code + Live Server:</strong> open the Extensions panel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>), install <em>Live Server</em> by Ritwick Dey, then right-click <code>index.html</code> and choose <em>Open with Live Server</em>.</li>
+                <li><strong>Or on this PC:</strong> double-click <code>start-website.bat</code> in the project folder. It starts a local server and opens your browser.</li>
+              </ol>
+              <p class="error-hint-small">Browsers block a page opened directly from disk from reading <code>data/estimator-data.json</code>. A local server fixes that; no backend or install is needed once the site is published.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="estimator-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 20h17L12 3Z"/><path d="M12 9.5v5M12 17.2h.01"/></svg>
+        <span><strong>Estimates only, not guarantees.</strong> The dataset that powers this tool is made of placeholders for learning and editing. See <a href="#data">how to verify it</a>.</span>
+      </p>
+    </section>
+
+    <!-- ========================== HOW IT WORKS ========================== -->
+    <section id="how-it-works" class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The model</p>
+          <h2 id="how-title">Simple by design. <span class="text-accent">Transparent on purpose.</span></h2>
+          <p>No black box. The estimate comes from a short, readable formula using numbers you can edit in one JSON file.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Start with a game ceiling</h3>
+            <p>Each game stores a placeholder CPU limit and GPU limit at 1080p High for the reference parts (score 100).</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Scale by part score</h3>
+            <p>CPU limit × CPU score ÷ 100. GPU limit × GPU score ÷ 100 × resolution factor × settings factor.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Find the bottleneck</h3>
+            <p>Whichever adjusted limit is lower sets the pace and is named the bottleneck. An exact tie goes to the GPU.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">04</span>
+            <h3>Apply RAM, then a range</h3>
+            <p>Multiply the lower limit by the RAM factor, then show a ±10% range around that midpoint and rate the midpoint.</p>
+          </article>
+        </div>
+
+        <div class="how-lower">
+          <div class="formula-card">
+            <div class="formula-head">
+              <h3>Formula used on every estimate</h3>
+              <span class="code-chip">placeholder model</span>
+            </div>
+            <pre class="formula-code"><code>CPU limit  = referenceCpuLimit × (CPU score ÷ 100)
+GPU limit  = referenceGpuLimit × (GPU score ÷ 100)
+             × resolutionFactor × settingsFactor
+Bottleneck = lower of CPU limit and GPU limit  (tie → GPU)
+Midpoint   = Bottleneck × RAM factor
+Range      = Midpoint ± rangePercent  (default ±10%)
+Rating     = tier whose minFps ≤ Midpoint</code></pre>
+            <p class="formula-note">Resolution and graphics settings affect the GPU limit only; the CPU ceiling does not change with resolution or preset in this simple model. The rating uses the unrounded midpoint, while the range is rounded to whole FPS.</p>
+          </div>
+
+          <div class="ratings-card">
+            <div class="formula-head">
+              <h3>Rating thresholds</h3>
+              <span class="code-chip">minFps</span>
+            </div>
+            <div class="rating-legend" id="rating-legend">
+              <p class="legend-loading">Loading rating tiers…</p>
+            </div>
+            <p class="formula-note">Thresholds live in <code>model.ratings</code>. Edit them in the data file if your own definitions differ.</p>
+          </div>
+        </div>
+
+        <div class="not-modeled">
+          <span class="not-modeled-label">Not modeled</span>
+          <ul class="chip-list">
+            <li>DLSS / FSR / XeSS</li>
+            <li>Frame generation</li>
+            <li>Ray tracing</li>
+            <li>VRAM limits</li>
+            <li>Drivers &amp; game patches</li>
+            <li>1% lows &amp; stutter</li>
+            <li>Background apps</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DATA ============================== -->
+    <section id="data" class="section section-alt" aria-labelledby="data-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Data &amp; verification</p>
+          <h2 id="data-title">The numbers are placeholders. <span class="text-accent">Here’s how to make them yours.</span></h2>
+          <p>FPScope is honest about what it does not know. Treat every score and limit as a starting point, then replace them with repeatable test results.</p>
+        </div>
+
+        <div class="warning-banner" role="note">
+          <div class="warning-icon" aria-hidden="true">!</div>
+          <div>
+            <h3>None of these values are real benchmarks</h3>
+            <p>All <strong>CPU scores</strong>, <strong>GPU scores</strong>, <strong>reference FPS limits</strong>, <strong>factors</strong> and <strong>results</strong> are placeholders chosen to demonstrate how the calculator works. They were not measured by us. Do not use them to decide a purchase until you verify and replace them.</p>
+          </div>
+        </div>
+
+        <div class="data-grid">
+          <article class="info-card">
+            <div class="info-card-head">
+              <h3>What’s in the data file</h3>
+              <a class="text-link" href="data/estimator-data.json" target="_blank" rel="noopener">
+                View JSON
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <ul class="data-list">
+              <li><span>Games</span><strong id="data-games-count">10</strong></li>
+              <li><span>CPUs</span><strong id="data-cpus-count">20</strong></li>
+              <li><span>GPUs</span><strong id="data-gpus-count">20</strong></li>
+              <li><span>Reference parts</span><strong>score = 100</strong></li>
+              <li><span>Editable factors</span><strong>RAM · resolution · settings · range</strong></li>
+            </ul>
+            <pre class="code-block"><code>{
+  "id": "cyberpunk-2077",
+  "name": "Cyberpunk 2077",
+  "referenceCpuLimit": 135,
+  "referenceGpuLimit": 75
+}</code></pre>
+            <p class="fine-print">Open <code>data/estimator-data.json</code>, change a number, save, then refresh. If the JSON is broken or a field is missing, the result panel shows a clear error instead of a wrong estimate.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>How to verify a placeholder</h3>
+            <ol class="verify-steps">
+              <li>
+                <div>
+                  <strong>Pick a repeatable test.</strong>
+                  <span>Fix the game version, preset (1080p High), test route, driver and BIOS. Turn off upscaling, frame generation and ray tracing unless you record them separately.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Measure the reference parts.</strong>
+                  <span>Run the same scene two or three times and record average FPS. For the GPU limit, use a fast CPU so the graphics card is the constraint. For the CPU limit, use a fast GPU and a CPU-heavy scene or lower resolution so the processor is the constraint. Use the average as <code>referenceGpuLimit</code> or <code>referenceCpuLimit</code>.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Score another part against the reference.</strong>
+                  <span>Run the same test with the part you want to score. Then: <code>score = (part FPS ÷ reference FPS) × 100</code>. Example: if the reference GPU averages 75 FPS and another GPU averages 105 FPS in the identical test, its score becomes 140.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Check factors separately.</strong>
+                  <span>Compare 1440p and 4K against 1080p, and Low or Medium against High, in the same scene. Change only one variable at a time. RAM factors should come from tests that keep the CPU and GPU fixed.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Record sources and sanity-check.</strong>
+                  <span>Note the source, date, game patch and driver in <code>meta.updated</code> or your own notes. Then open <em>See the math</em> in the result and confirm a few known setups before trusting the estimate.</span>
+                </div>
+              </li>
+            </ol>
+            <div class="source-links">
+              <span>Where to look for repeatable benchmark data:</span>
+              <a href="https://www.techpowerup.com/review/?category=Graphics+Cards" target="_blank" rel="noopener">TechPowerUp GPU reviews</a>
+              <a href="https://gamersnexus.net/" target="_blank" rel="noopener">Gamers Nexus</a>
+              <a href="https://www.youtube.com/@Hardwareunboxed" target="_blank" rel="noopener">Hardware Unboxed</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="reality-check">
+          <div>
+            <p class="mini-label">Reality check</p>
+            <h3>A range is still an estimate.</h3>
+            <p>Real frame rates move with the scene, drivers, upscalers, ray tracing, VRAM, CPU scheduling and background apps. Use this tool for a rough relative picture, not a promise of performance.</p>
+          </div>
+          <a class="btn-secondary" href="#estimator">Back to the estimator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="FPScope home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="6.5" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="1.7" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FPS<span>scope</span></span>
+        </a>
+        <p>FPS estimates from an editable placeholder model. Built with plain HTML, CSS and JavaScript.</p>
+      </div>
+      <div class="footer-meta">
+        <span id="footer-version">Data v1.0.0</span>
+        <span>Updated <span id="footer-updated">—</span></span>
+        <span>Placeholder data · estimates, not guarantees</span>
+      </div>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer-legal">
+      <p>FPScope is a learning project. Game, CPU and GPU names are used for identification only; no affiliation or endorsement is implied. All performance figures are placeholders.</p>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="result-announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <noscript>
+    <div class="noscript-warning">FPScope needs JavaScript to calculate estimates. Please enable JavaScript and reload the page.</div>
+  </noscript>
+</body>
+</html>

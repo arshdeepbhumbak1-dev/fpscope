@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "title": "FPScope placeholder dataset",
+    "version": "1.0.0",
+    "updated": "2026-12-29",
+    "isPlaceholder": true,
+    "disclaimer": "Every score, reference FPS limit and factor in this file is a placeholder chosen to demonstrate the calculator. None of them are measured benchmarks. Replace them with your own verified test results before relying on an estimate.",
+    "referenceTestProfile": "1080p High, no upscaling, no ray tracing, no frame generation",
+    "reference": {
+      "score": 100,
+      "cpuId": "amd-ryzen-5-5600",
+      "gpuId": "nvidia-rtx-3060-12gb"
+    },
+    "defaults": {
+      "gameId": "cyberpunk-2077",
+      "cpuId": "amd-ryzen-5-5600",
+      "gpuId": "nvidia-rtx-3060-12gb",
+      "ram": "16",
+      "resolution": "1080p",
+      "settings": "High"
+    }
+  },
+  "model": {
+    "rangePercent": 10,
+    "ramFactors": {
+      "8": 0.88,
+      "16": 1.0,
+      "32": 1.0
+    },
+    "resolutionFactors": {
+      "1080p": 1.0,
+      "1440p": 0.7,
+      "4K": 0.4
+    },
+    "settingsFactors": {
+      "Low": 1.3,
+      "Medium": 1.12,
+      "High": 1.0
+    },
+    "ratings": [
+      {
+        "id": "unplayable",
+        "label": "Unplayable",
+        "minFps": 0,
+        "rangeText": "Under 30 FPS",
+        "summary": "Too choppy for most players."
+      },
+      {
+        "id": "playable",
+        "label": "Playable",
+        "minFps": 30,
+        "rangeText": "30–59 FPS",
+        "summary": "Playable, but not fully fluid."
+      },
+      {
+        "id": "smooth",
+        "label": "Smooth",
+        "minFps": 60,
+        "rangeText": "60–119 FPS",
+        "summary": "Fluid for most players and displays."
+      },
+      {
+        "id": "very-smooth",
+        "label": "Very smooth",
+        "minFps": 120,
+        "rangeText": "120+ FPS",
+        "summary": "High-refresh territory for competitive play."
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "cyberpunk-2077",
+      "name": "Cyberpunk 2077",
+      "genre": "Action RPG",
+      "profile": "GPU-heavy",
+      "referenceCpuLimit": 135,
+      "referenceGpuLimit": 75,
+      "placeholder": true
+    },
+    {
+      "id": "counter-strike-2",
+      "name": "Counter-Strike 2",
+      "genre": "Tactical FPS",
+      "profile": "CPU-heavy",
+      "referenceCpuLimit": 280,
+      "referenceGpuLimit": 360,
+      "placeholder": true
+    },
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "genre": "Tactical FPS",
+      "profile": "CPU-heavy",
+      "referenceCpuLimit": 380,
+      "referenceGpuLimit": 480,
+      "placeholder": true
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "genre": "Battle Royale",
+      "profile": "GPU-heavy",
+      "referenceCpuLimit": 190,
+      "referenceGpuLimit": 140,
+      "placeholder": true
+    },
+    {
+      "id": "minecraft-java-edition",
+      "name": "Minecraft: Java Edition",
+      "genre": "Sandbox",
+      "profile": "CPU-heavy",
+      "referenceCpuLimit": 260,
+      "referenceGpuLimit": 450,
+      "placeholder": true
+    },
+    {
+      "id": "grand-theft-auto-v",
+      "name": "Grand Theft Auto V",
+      "genre": "Open world",
+      "profile": "Balanced",
+      "referenceCpuLimit": 165,
+      "referenceGpuLimit": 135,
+      "placeholder": true
+    },
+    {
+      "id": "apex-legends",
+      "name": "Apex Legends",
+      "genre": "Battle Royale",
+      "profile": "GPU-heavy",
+      "referenceCpuLimit": 190,
+      "referenceGpuLimit": 125,
+      "placeholder": true
+    },
+    {
+      "id": "call-of-duty-warzone",
+      "name": "Call of Duty: Warzone",
+      "genre": "Battle Royale",
+      "profile": "Balanced",
+      "referenceCpuLimit": 150,
+      "referenceGpuLimit": 110,
+      "placeholder": true
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "name": "Red Dead Redemption 2",
+      "genre": "Open world",
+      "profile": "GPU-heavy",
+      "referenceCpuLimit": 150,
+      "referenceGpuLimit": 95,
+      "placeholder": true
+    },
+    {
+      "id": "forza-horizon-5",
+      "name": "Forza Horizon 5",
+      "genre": "Racing",
+      "profile": "GPU-heavy",
+      "referenceCpuLimit": 185,
+      "referenceGpuLimit": 120,
+      "placeholder": true
+    }
+  ],
+  "cpus": [
+    {
+      "id": "amd-ryzen-7-9800x3d",
+      "name": "AMD Ryzen 7 9800X3D",
+      "brand": "AMD",
+      "score": 185,
+      "cores": "8C / 16T",
+      "year": 2024,
+      "note": "Gaming flagship",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-7-7800x3d",
+      "name": "AMD Ryzen 7 7800X3D",
+      "brand": "AMD",
+      "score": 165,
+      "cores": "8C / 16T",
+      "year": 2023,
+      "note": "Gaming-focused",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-14600k",
+      "name": "Intel Core i5-14600K",
+      "brand": "Intel",
+      "score": 140,
+      "cores": "14C / 20T",
+      "year": 2023,
+      "note": "Mid-range all-rounder",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-13600k",
+      "name": "Intel Core i5-13600K",
+      "brand": "Intel",
+      "score": 132,
+      "cores": "14C / 20T",
+      "year": 2022,
+      "note": "Mid-range all-rounder",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-7-5800x3d",
+      "name": "AMD Ryzen 7 5800X3D",
+      "brand": "AMD",
+      "score": 130,
+      "cores": "8C / 16T",
+      "year": 2022,
+      "note": "Late AM4 upgrade",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-5-7600",
+      "name": "AMD Ryzen 5 7600",
+      "brand": "AMD",
+      "score": 128,
+      "cores": "6C / 12T",
+      "year": 2023,
+      "note": "Modern budget/mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i7-12700k",
+      "name": "Intel Core i7-12700K",
+      "brand": "Intel",
+      "score": 122,
+      "cores": "12C / 20T",
+      "year": 2021,
+      "note": "Upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-12400f",
+      "name": "Intel Core i5-12400F",
+      "brand": "Intel",
+      "score": 108,
+      "cores": "6C / 12T",
+      "year": 2022,
+      "note": "Popular budget gaming CPU",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-5-5600",
+      "name": "AMD Ryzen 5 5600",
+      "brand": "AMD",
+      "score": 100,
+      "cores": "6C / 12T",
+      "year": 2022,
+      "note": "Reference CPU (score = 100)",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i7-9700k",
+      "name": "Intel Core i7-9700K",
+      "brand": "Intel",
+      "score": 92,
+      "cores": "8C / 8T",
+      "year": 2018,
+      "note": "Older upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i7-8700k",
+      "name": "Intel Core i7-8700K",
+      "brand": "Intel",
+      "score": 86,
+      "cores": "6C / 12T",
+      "year": 2017,
+      "note": "Older enthusiast part",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-5-5500",
+      "name": "AMD Ryzen 5 5500",
+      "brand": "AMD",
+      "score": 84,
+      "cores": "6C / 12T",
+      "year": 2022,
+      "note": "Budget AM4 part",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-10400f",
+      "name": "Intel Core i5-10400F",
+      "brand": "Intel",
+      "score": 82,
+      "cores": "6C / 12T",
+      "year": 2020,
+      "note": "Budget gaming CPU",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-5-3600",
+      "name": "AMD Ryzen 5 3600",
+      "brand": "AMD",
+      "score": 78,
+      "cores": "6C / 12T",
+      "year": 2019,
+      "note": "Older budget favourite",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-9400f",
+      "name": "Intel Core i5-9400F",
+      "brand": "Intel",
+      "score": 76,
+      "cores": "6C / 6T",
+      "year": 2019,
+      "note": "Older budget gaming CPU",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i3-12100f",
+      "name": "Intel Core i3-12100F",
+      "brand": "Intel",
+      "score": 72,
+      "cores": "4C / 8T",
+      "year": 2022,
+      "note": "Entry-level modern gaming CPU",
+      "placeholder": true
+    },
+    {
+      "id": "amd-ryzen-5-2600",
+      "name": "AMD Ryzen 5 2600",
+      "brand": "AMD",
+      "score": 64,
+      "cores": "6C / 12T",
+      "year": 2018,
+      "note": "Older budget part",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i7-4770k",
+      "name": "Intel Core i7-4770K",
+      "brand": "Intel",
+      "score": 52,
+      "cores": "4C / 8T",
+      "year": 2013,
+      "note": "Legacy quad-core",
+      "placeholder": true
+    },
+    {
+      "id": "intel-core-i5-2500k",
+      "name": "Intel Core i5-2500K",
+      "brand": "Intel",
+      "score": 38,
+      "cores": "4C / 4T",
+      "year": 2011,
+      "note": "Legacy budget part",
+      "placeholder": true
+    },
+    {
+      "id": "amd-fx-8350",
+      "name": "AMD FX-8350",
+      "brand": "AMD",
+      "score": 30,
+      "cores": "8C / 8T",
+      "year": 2012,
+      "note": "Legacy budget part",
+      "placeholder": true
+    }
+  ],
+  "gpus": [
+    {
+      "id": "nvidia-rtx-5090",
+      "name": "NVIDIA GeForce RTX 5090",
+      "brand": "NVIDIA",
+      "score": 320,
+      "vramGb": 32,
+      "year": 2025,
+      "note": "Flagship",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-4090",
+      "name": "NVIDIA GeForce RTX 4090",
+      "brand": "NVIDIA",
+      "score": 280,
+      "vramGb": 24,
+      "year": 2022,
+      "note": "Previous flagship",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-5080",
+      "name": "NVIDIA GeForce RTX 5080",
+      "brand": "NVIDIA",
+      "score": 235,
+      "vramGb": 16,
+      "year": 2025,
+      "note": "High-end",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-4080-super",
+      "name": "NVIDIA GeForce RTX 4080 Super",
+      "brand": "NVIDIA",
+      "score": 225,
+      "vramGb": 16,
+      "year": 2024,
+      "note": "High-end",
+      "placeholder": true
+    },
+    {
+      "id": "amd-rx-9070-xt",
+      "name": "AMD Radeon RX 9070 XT",
+      "brand": "AMD",
+      "score": 210,
+      "vramGb": 16,
+      "year": 2025,
+      "note": "High-end",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-5070-ti",
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "brand": "NVIDIA",
+      "score": 200,
+      "vramGb": 16,
+      "year": 2025,
+      "note": "Upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-4070-super",
+      "name": "NVIDIA GeForce RTX 4070 Super",
+      "brand": "NVIDIA",
+      "score": 175,
+      "vramGb": 12,
+      "year": 2024,
+      "note": "Upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-5070",
+      "name": "NVIDIA GeForce RTX 5070",
+      "brand": "NVIDIA",
+      "score": 172,
+      "vramGb": 12,
+      "year": 2025,
+      "note": "Upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "amd-rx-7800-xt",
+      "name": "AMD Radeon RX 7800 XT",
+      "brand": "AMD",
+      "score": 168,
+      "vramGb": 16,
+      "year": 2023,
+      "note": "Upper mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-4060-ti-8gb",
+      "name": "NVIDIA GeForce RTX 4060 Ti 8GB",
+      "brand": "NVIDIA",
+      "score": 130,
+      "vramGb": 8,
+      "year": 2023,
+      "note": "Mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "intel-arc-b580",
+      "name": "Intel Arc B580",
+      "brand": "Intel",
+      "score": 120,
+      "vramGb": 12,
+      "year": 2024,
+      "note": "Budget/mid-range",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-4060",
+      "name": "NVIDIA GeForce RTX 4060",
+      "brand": "NVIDIA",
+      "score": 113,
+      "vramGb": 8,
+      "year": 2023,
+      "note": "Popular budget GPU",
+      "placeholder": true
+    },
+    {
+      "id": "amd-rx-7600",
+      "name": "AMD Radeon RX 7600",
+      "brand": "AMD",
+      "score": 112,
+      "vramGb": 8,
+      "year": 2023,
+      "note": "Budget 1080p GPU",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-3060-12gb",
+      "name": "NVIDIA GeForce RTX 3060 12GB",
+      "brand": "NVIDIA",
+      "score": 100,
+      "vramGb": 12,
+      "year": 2021,
+      "note": "Reference GPU (score = 100)",
+      "placeholder": true
+    },
+    {
+      "id": "amd-rx-6600",
+      "name": "AMD Radeon RX 6600",
+      "brand": "AMD",
+      "score": 90,
+      "vramGb": 8,
+      "year": 2021,
+      "note": "Budget 1080p GPU",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-gtx-1660-super",
+      "name": "NVIDIA GeForce GTX 1660 Super",
+      "brand": "NVIDIA",
+      "score": 67,
+      "vramGb": 6,
+      "year": 2019,
+      "note": "Older budget GPU",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-rtx-3050-8gb",
+      "name": "NVIDIA GeForce RTX 3050 8GB",
+      "brand": "NVIDIA",
+      "score": 62,
+      "vramGb": 8,
+      "year": 2022,
+      "note": "Entry-level GPU",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-gtx-1060-6gb",
+      "name": "NVIDIA GeForce GTX 1060 6GB",
+      "brand": "NVIDIA",
+      "score": 44,
+      "vramGb": 6,
+      "year": 2016,
+      "note": "Legacy budget GPU",
+      "placeholder": true
+    },
+    {
+      "id": "amd-rx-580-8gb",
+      "name": "AMD Radeon RX 580 8GB",
+      "brand": "AMD",
+      "score": 40,
+      "vramGb": 8,
+      "year": 2017,
+      "note": "Legacy budget GPU",
+      "placeholder": true
+    },
+    {
+      "id": "nvidia-gtx-1050-ti",
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "brand": "NVIDIA",
+      "score": 26,
+      "vramGb": 4,
+      "year": 2016,
+      "note": "Legacy entry-level GPU",
+      "placeholder": true
+    }
+  ]
+}
